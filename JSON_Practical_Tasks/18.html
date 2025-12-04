@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q18: Large Object Processing</title>
+    <style>/* Same styles */</style>
+</head>
+<body>
+    <div class="container">
+        <h1>Q18: Large Object Processing</h1>
+        <div class="question">
+            <p>Use JSON.stringify() and JSON.parse() on large object, then display in DOM.</p>
+        </div>
+        <div class="result">
+            <div id="output"></div>
+        </div>
+        <script>
+            // Create large object
+            let largeObject = {
+                metadata: {
+                    created: new Date().toISOString(),
+                    version: "1.0.0"
+                },
+                users: Array.from({length: 100}, (_, i) => ({
+                    id: i + 1,
+                    name: `User ${i + 1}`,
+                    email: `user${i + 1}@example.com`,
+                    active: i % 3 === 0
+                })),
+                products: Array.from({length: 50}, (_, i) => ({
+                    id: i + 1,
+                    name: `Product ${i + 1}`,
+                    category: ['Electronics', 'Clothing', 'Books'][i % 3],
+                    price: Math.random() * 1000
+                }))
+            };
+            
+            let startTime = performance.now();
+            let jsonString = JSON.stringify(largeObject);
+            let parseTime = performance.now();
+            let parsedObject = JSON.parse(jsonString);
+            let endTime = performance.now();
+            
+            document.getElementById('output').innerHTML = `
+                <p><strong>Large object statistics:</strong></p>
+                <p>Users: ${largeObject.users.length}</p>
+                <p>Products: ${largeObject.products.length}</p>
+                <p><strong>Performance:</strong></p>
+                <p>Stringify time: ${(parseTime - startTime).toFixed(2)}ms</p>
+                <p>Parse time: ${(endTime - parseTime).toFixed(2)}ms</p>
+                <p>Total time: ${(endTime - startTime).toFixed(2)}ms</p>
+                <p>JSON size: ${jsonString.length} characters</p>
+                <p>First user: ${parsedObject.users[0].name}</p>
+                <p>First product: ${parsedObject.products[0].name}</p>
+            `;
+        </script>
+    </div>
+</body>
+</html>

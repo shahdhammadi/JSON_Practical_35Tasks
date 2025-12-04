@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q13: Date Handling in JSON</title>
+    <style>/* Same styles as previous */</style>
+</head>
+<body>
+    <div class="container">
+        <h1>Q13: Date Handling in JSON</h1>
+        <div class="question">
+            <p>Convert object containing dates to JSON and observe how dates are represented.</p>
+        </div>
+        <div class="result">
+            <div id="output"></div>
+        </div>
+        <script>
+            let event = {
+                name: "Conference",
+                date: new Date('2024-12-15'),
+                createdAt: new Date()
+            };
+            
+            let jsonWithDate = JSON.stringify(event);
+            let parsedEvent = JSON.parse(jsonWithDate);
+            
+            document.getElementById('output').innerHTML = `
+                <p><strong>Original object with Date:</strong></p>
+                <pre>${JSON.stringify(event, null, 2)}</pre>
+                <p><strong>Event.date type:</strong> ${typeof event.date} (${event.date.toString()})</p>
+                <p><strong>JSON string:</strong></p>
+                <pre>${jsonWithDate}</pre>
+                <p><strong>After parsing back:</strong></p>
+                <pre>${JSON.stringify(parsedEvent, null, 2)}</pre>
+                <p><strong>Parsed date type:</strong> ${typeof parsedEvent.date}</p>
+                <p><strong>Solution: Convert string back to Date:</strong></p>
+                <p>new Date(parsedEvent.date): ${new Date(parsedEvent.date)}</p>
+            `;
+        </script>
+    </div>
+</body>
+</html>

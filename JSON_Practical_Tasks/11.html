@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q11: Store Object in LocalStorage</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .question { background: #f4f4f4; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
+        .result { background: #e8f5e9; padding: 15px; border-radius: 5px; margin-top: 20px; }
+        pre { background: #f8f8f8; padding: 10px; border-radius: 3px; overflow-x: auto; }
+        button { margin: 5px; padding: 8px 16px; background: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #45a049; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Question 11: Store Object in LocalStorage</h1>
+        
+        <div class="question">
+            <h2>Problem:</h2>
+            <p>Convert the following object to JSON and store it in LocalStorage:</p>
+            <p><code>let settings = {theme: "dark", lang: "en"};</code></p>
+        </div>
+
+        <div class="result">
+            <h2>Solution:</h2>
+            <div id="output"></div>
+            <div id="buttons">
+                <button onclick="saveToLocalStorage()">Save to LocalStorage</button>
+                <button onclick="loadFromLocalStorage()">Load from LocalStorage</button>
+                <button onclick="clearLocalStorage()">Clear LocalStorage</button>
+            </div>
+        </div>
+
+        <script>
+            // Given object
+            let settings = {theme: "dark", lang: "en"};
+            
+            // Function to save to LocalStorage
+            function saveToLocalStorage() {
+                try {
+                    // Convert object to JSON string
+                    let settingsJSON = JSON.stringify(settings);
+                    
+                    // Store in LocalStorage
+                    localStorage.setItem('appSettings', settingsJSON);
+                    
+                    document.getElementById('output').innerHTML += `
+                        <p><strong>✓ Saved to LocalStorage!</strong></p>
+                        <p>Key: 'appSettings'</p>
+                        <p>Value: ${settingsJSON}</p>
+                    `;
+                    
+                    console.log("Q11 - Saved to LocalStorage:", settingsJSON);
+                } catch (error) {
+                    document.getElementById('output').innerHTML += `
+                        <p><strong>Error saving to LocalStorage:</strong> ${error.message}</p>
+                    `;
+                }
+            }
+            
+            // Function to load from LocalStorage
+            function loadFromLocalStorage() {
+                try {
+                    // Get from LocalStorage
+                    let storedJSON = localStorage.getItem('appSettings');
+                    
+                    if (storedJSON) {
+                        // Parse back to object
+                        let loadedSettings = JSON.parse(storedJSON);
+                        
+                        document.getElementById('output').innerHTML += `
+                            <p><strong>✓ Loaded from LocalStorage!</strong></p>
+                            <p><strong>Loaded object:</strong></p>
+                            <pre>${JSON.stringify(loadedSettings, null, 2)}</pre>
+                            <p>Theme: ${loadedSettings.theme}, Language: ${loadedSettings.lang}</p>
+                        `;
+                        
+                        console.log("Q11 - Loaded from LocalStorage:", loadedSettings);
+                    } else {
+                        document.getElementById('output').innerHTML += `
+                            <p><strong>No data found in LocalStorage for key 'appSettings'</strong></p>
+                        `;
+                    }
+                } catch (error) {
+                    document.getElementById('output').innerHTML += `
+                        <p><strong>Error loading from LocalStorage:</strong> ${error.message}</p>
+                    `;
+                }
+            }
+            
+            // Function to clear LocalStorage
+            function clearLocalStorage() {
+                localStorage.removeItem('appSettings');
+                document.getElementById('output').innerHTML += `
+                    <p><strong>✓ Cleared 'appSettings' from LocalStorage</strong></p>
+                `;
+                console.log("Q11 - Cleared LocalStorage for key 'appSettings'");
+            }
+            
+            // Initial display
+            let outputHTML = `<p><strong>Original object:</strong></p>`;
+            outputHTML += `<pre>${JSON.stringify(settings, null, 2)}</pre>`;
+            outputHTML += `<p><strong>LocalStorage status:</strong> ${typeof localStorage !== 'undefined' ? 'Available' : 'Not available'}</p>`;
+            
+            document.getElementById('output').innerHTML = outputHTML;
+        </script>
+    </div>
+</body>
+</html>

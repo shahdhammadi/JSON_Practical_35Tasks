@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q6: Parse JSON with Date</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .question { background: #f4f4f4; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
+        .result { background: #e8f5e9; padding: 15px; border-radius: 5px; margin-top: 20px; }
+        pre { background: #f8f8f8; padding: 10px; border-radius: 3px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Question 6: Parse JSON with Date</h1>
+        
+        <div class="question">
+            <h2>Problem:</h2>
+            <p>Parse JSON containing a date string and convert it to a Date object:</p>
+            <p><code>{"created":"2024-01-10"}</code></p>
+        </div>
+
+        <div class="result">
+            <h2>Solution:</h2>
+            <div id="output"></div>
+        </div>
+
+        <script>
+            // Given JSON string with date
+            let jsonWithDate = '{"created":"2024-01-10"}';
+            
+            // Parse JSON string to object
+            let dataObj = JSON.parse(jsonWithDate);
+            
+            // Convert date string to Date object
+            let dateObj = new Date(dataObj.created);
+            
+            // Prepare output
+            let outputHTML = `<p><strong>Original JSON:</strong> ${jsonWithDate}</p>`;
+            outputHTML += `<p><strong>Parsed object:</strong></p>`;
+            outputHTML += `<pre>${JSON.stringify(dataObj, null, 2)}</pre>`;
+            outputHTML += `<p><strong>Date as string:</strong> ${dataObj.created}</p>`;
+            outputHTML += `<p><strong>Date object:</strong> ${dateObj.toString()}</p>`;
+            outputHTML += `<p><strong>Formatted date:</strong> ${dateObj.toDateString()}</p>`;
+            outputHTML += `<p><strong>ISO string:</strong> ${dateObj.toISOString()}</p>`;
+            outputHTML += `<p><strong>Day of month:</strong> ${dateObj.getDate()}</p>`;
+            outputHTML += `<p><strong>Month (0-indexed):</strong> ${dateObj.getMonth()} (January = 0)</p>`;
+            outputHTML += `<p><strong>Full year:</strong> ${dateObj.getFullYear()}</p>`;
+            
+            // Display the result
+            document.getElementById('output').innerHTML = outputHTML;
+            
+            // Log to console
+            console.log("Q6 - Parsed object:", dataObj);
+            console.log("Q6 - Date string:", dataObj.created);
+            console.log("Q6 - Date object:", dateObj);
+            console.log("Q6 - Date toISOString:", dateObj.toISOString());
+        </script>
+    </div>
+</body>
+</html>

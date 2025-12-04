@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q7: Filter Products by Price</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .question { background: #f4f4f4; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
+        .result { background: #e8f5e9; padding: 15px; border-radius: 5px; margin-top: 20px; }
+        pre { background: #f8f8f8; padding: 10px; border-radius: 3px; overflow-x: auto; }
+        table { border-collapse: collapse; width: 100%; margin: 10px 0; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Question 7: Filter Products by Price</h1>
+        
+        <div class="question">
+            <h2>Problem:</h2>
+            <p>You have JSON text containing an array of products. Print only products with price greater than 50.</p>
+        </div>
+
+        <div class="result">
+            <h2>Solution:</h2>
+            <div id="output"></div>
+        </div>
+
+        <script>
+            // Sample JSON with products
+            let productsJSON = `{
+                "products": [
+                    {"id": 1, "name": "Laptop", "price": 1200},
+                    {"id": 2, "name": "Mouse", "price": 25},
+                    {"id": 3, "name": "Keyboard", "price": 75},
+                    {"id": 4, "name": "Monitor", "price": 300},
+                    {"id": 5, "name": "Cable", "price": 15}
+                ]
+            }`;
+            
+            // Parse JSON
+            let data = JSON.parse(productsJSON);
+            
+            // Filter products with price > 50
+            let expensiveProducts = data.products.filter(product => product.price > 50);
+            
+            // Prepare output
+            let outputHTML = `<p><strong>All Products:</strong></p>`;
+            
+            // Table for all products
+            outputHTML += `<table>
+                <tr><th>ID</th><th>Name</th><th>Price</th></tr>`;
+            
+            data.products.forEach(product => {
+                outputHTML += `<tr>
+                    <td>${product.id}</td>
+                    <td>${product.name}</td>
+                    <td>$${product.price}</td>
+                </tr>`;
+            });
+            
+            outputHTML += `</table>`;
+            
+            outputHTML += `<p><strong>Products with price > 50:</strong></p>`;
+            
+            // Table for filtered products
+            outputHTML += `<table>
+                <tr><th>ID</th><th>Name</th><th>Price</th></tr>`;
+            
+            expensiveProducts.forEach(product => {
+                outputHTML += `<tr>
+                    <td>${product.id}</td>
+                    <td>${product.name}</td>
+                    <td>$${product.price}</td>
+                </tr>`;
+            });
+            
+            outputHTML += `</table>`;
+            
+            outputHTML += `<p><strong>Filtered ${expensiveProducts.length} out of ${data.products.length} products</strong></p>`;
+            
+            // Display the result
+            document.getElementById('output').innerHTML = outputHTML;
+            
+            // Log to console
+            console.log("Q7 - All products:", data.products);
+            console.log("Q7 - Products with price > 50:", expensiveProducts);
+        </script>
+    </div>
+</body>
+</html>

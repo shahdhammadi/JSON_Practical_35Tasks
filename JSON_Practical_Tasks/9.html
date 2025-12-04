@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q9: JSON.stringify() Basic</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .question { background: #f4f4f4; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
+        .result { background: #e8f5e9; padding: 15px; border-radius: 5px; margin-top: 20px; }
+        pre { background: #f8f8f8; padding: 10px; border-radius: 3px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Question 9: JSON.stringify() Basic</h1>
+        
+        <div class="question">
+            <h2>Problem:</h2>
+            <p>You have the following object: <code>let user = {name: "Mona", age: 28};</code></p>
+            <p>Convert it to JSON string using JSON.stringify().</p>
+        </div>
+
+        <div class="result">
+            <h2>Solution:</h2>
+            <div id="output"></div>
+        </div>
+
+        <script>
+            // Given object
+            let user = {name: "Mona", age: 28};
+            
+            // Convert object to JSON string
+            let userJSON = JSON.stringify(user);
+            
+            // Prepare output
+            let outputHTML = `<p><strong>Original object:</strong></p>`;
+            outputHTML += `<pre>${JSON.stringify(user, null, 2)}</pre>`;
+            outputHTML += `<p><strong>Type of original:</strong> ${typeof user}</p>`;
+            
+            outputHTML += `<hr>`;
+            
+            outputHTML += `<p><strong>JSON string:</strong></p>`;
+            outputHTML += `<pre>${userJSON}</pre>`;
+            outputHTML += `<p><strong>Type of JSON string:</strong> ${typeof userJSON}</p>`;
+            outputHTML += `<p><strong>Length of JSON string:</strong> ${userJSON.length} characters</p>`;
+            
+            // Demonstrate it can be parsed back
+            let parsedUser = JSON.parse(userJSON);
+            outputHTML += `<hr>`;
+            outputHTML += `<p><strong>Parsed back to object:</strong></p>`;
+            outputHTML += `<pre>${JSON.stringify(parsedUser, null, 2)}</pre>`;
+            outputHTML += `<p><strong>Accessing properties after parsing:</strong></p>`;
+            outputHTML += `<p>Name: ${parsedUser.name}, Age: ${parsedUser.age}</p>`;
+            
+            // Display the result
+            document.getElementById('output').innerHTML = outputHTML;
+            
+            // Log to console
+            console.log("Q9 - Original object:", user);
+            console.log("Q9 - JSON string:", userJSON);
+            console.log("Q9 - Type of original:", typeof user);
+            console.log("Q9 - Type of JSON string:", typeof userJSON);
+            console.log("Q9 - Parsed back:", parsedUser);
+        </script>
+    </div>
+</body>
+</html>

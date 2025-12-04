@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q33: Merge JSON Data</title>
+    <style>/* Similar styles */</style>
+</head>
+<body>
+    <div class="container">
+        <h1>Q33: Merge JSON Data</h1>
+        <div class="question">
+            <p>Fetch data from multiple sources and merge into new object.</p>
+        </div>
+        <div class="result">
+            <button onclick="mergeData()">Fetch and Merge Data</button>
+            <div id="output"></div>
+        </div>
+        <script>
+            async function mergeData() {
+                try {
+                    // Fetch data from multiple endpoints
+                    const [usersResponse, postsResponse] = await Promise.all([
+                        fetch('https://jsonplaceholder.typicode.com/users/1'),
+                        fetch('https://jsonplaceholder.typicode.com/posts?userId=1')
+                    ]);
+                    
+                    const user = await usersResponse.json();
+                    const posts = await postsResponse.json();
+                    
+                    // Merge data
+                    const mergedData = {
+                        userInfo: {
+                            id: user.id,
+                            name: user.name,
+                            email: user.email,
+                            company: user.company.name
+                        },
+                        userPosts: posts.map(post => ({
+                            id: post.id,
+                            title: post.title,
+                            body: post.body.substring(0, 50) + '...'
+                        })),
+                        summary: {
+                            totalPosts: posts.length,
+                            lastUpdated: new Date().toISOString()
+                        }
+                    };
+                    
+                    document.getElementById('output').innerHTML = `
+                        <h3>Merged Data</h3>
+                        <pre>${JSON.stringify(mergedData, null, 2)}</pre>
+                        <p><strong>User:</strong> ${mergedData.userInfo.name}</p>
+                        <p><strong>Posts count:</strong> ${mergedData.summary.totalPosts}</p>
+                    `;
+                } catch (error) {
+                    document.getElementById('output').innerHTML = `<p>Error: ${error.message}</p>`;
+                }
+            }
+        </script>
+    </div>
+</body>
+</html>

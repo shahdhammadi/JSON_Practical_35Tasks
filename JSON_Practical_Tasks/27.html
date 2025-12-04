@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q27: Pretty Print JSON</title>
+    <style>/* Similar styles */</style>
+</head>
+<body>
+    <div class="container">
+        <h1>Q27: Pretty Print JSON</h1>
+        <div class="question">
+            <p>Use JSON.stringify() with spacing to pretty print JSON.</p>
+        </div>
+        <div class="result">
+            <div id="output"></div>
+        </div>
+        <script>
+            let complexObject = {
+                id: 1,
+                name: "Complex Data",
+                items: [
+                    { id: 1, value: "First" },
+                    { id: 2, value: "Second" }
+                ],
+                metadata: {
+                    created: new Date().toISOString(),
+                    version: "1.0.0",
+                    settings: {
+                        theme: "dark",
+                        notifications: true
+                    }
+                }
+            };
+            
+            let prettyJSON = JSON.stringify(complexObject, null, 4);
+            
+            document.getElementById('output').innerHTML = `
+                <h3>Pretty Printed JSON</h3>
+                <pre style="background: #f8f8f8; padding: 15px; border-radius: 5px;">${prettyJSON}</pre>
+                <p>Using JSON.stringify(obj, null, 4) for 4-space indentation</p>
+            `;
+        </script>
+    </div>
+</body>
+</html>

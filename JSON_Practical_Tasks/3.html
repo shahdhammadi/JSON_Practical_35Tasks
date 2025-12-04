@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q3: Fix Invalid JSON and Parse</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .question { background: #f4f4f4; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
+        .result { background: #e8f5e9; padding: 15px; border-radius: 5px; margin-top: 20px; }
+        pre { background: #f8f8f8; padding: 10px; border-radius: 3px; overflow-x: auto; }
+        .error { color: #d32f2f; }
+        .success { color: #388e3c; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Question 3: Fix Invalid JSON and Parse</h1>
+        
+        <div class="question">
+            <h2>Problem:</h2>
+            <p>You have JSON text containing an object within an object: <code>let info = '{"user":{"name":"Sara","scores":{"math":90}}";</code></p>
+            <p>This JSON is invalid. Fix it and then parse it.</p>
+        </div>
+
+        <div class="result">
+            <h2>Solution:</h2>
+            <div id="output"></div>
+        </div>
+
+        <script>
+            // Given invalid JSON string
+            let invalidJSON = '{"user":{"name":"Sara","scores":{"math":90}}';
+            
+            // Fix the JSON (missing closing braces)
+            let fixedJSON = '{"user":{"name":"Sara","scores":{"math":90}}}';
+            
+            let outputHTML = `<p><strong>Invalid JSON:</strong> <span class="error">${invalidJSON}</span></p>`;
+            outputHTML += `<p><strong>Fixed JSON:</strong> <span class="success">${fixedJSON}</span></p>`;
+            
+            try {
+                // Try to parse the invalid JSON
+                JSON.parse(invalidJSON);
+            } catch (error) {
+                outputHTML += `<p><strong>Error with invalid JSON:</strong> ${error.message}</p>`;
+                console.error("Q3 - Error with invalid JSON:", error.message);
+            }
+            
+            try {
+                // Parse the fixed JSON
+                let parsedInfo = JSON.parse(fixedJSON);
+                outputHTML += `<p><strong>Successfully parsed!</strong></p>`;
+                outputHTML += `<pre>${JSON.stringify(parsedInfo, null, 2)}</pre>`;
+                outputHTML += `<p><strong>Accessing nested values:</strong></p>`;
+                outputHTML += `<p>User name: ${parsedInfo.user.name}</p>`;
+                outputHTML += `<p>Math score: ${parsedInfo.user.scores.math}</p>`;
+                
+                console.log("Q3 - Parsed object:", parsedInfo);
+                console.log("Q3 - User name:", parsedInfo.user.name);
+                console.log("Q3 - Math score:", parsedInfo.user.scores.math);
+            } catch (error) {
+                outputHTML += `<p><strong>Error:</strong> ${error.message}</p>`;
+            }
+            
+            // Display the result
+            document.getElementById('output').innerHTML = outputHTML;
+        </script>
+    </div>
+</body>
+</html>

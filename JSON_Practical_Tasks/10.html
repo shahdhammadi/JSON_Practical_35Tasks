@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q10: JSON.stringify() with Skills Array</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .question { background: #f4f4f4; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
+        .result { background: #e8f5e9; padding: 15px; border-radius: 5px; margin-top: 20px; }
+        pre { background: #f8f8f8; padding: 10px; border-radius: 3px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Question 10: JSON.stringify() with Skills Array</h1>
+        
+        <div class="question">
+            <h2>Problem:</h2>
+            <p>Create an object containing 3 skills in an array, then convert it to JSON.</p>
+        </div>
+
+        <div class="result">
+            <h2>Solution:</h2>
+            <div id="output"></div>
+        </div>
+
+        <script>
+            // Create object with skills array
+            let profile = {
+                name: "Ahmed",
+                profession: "Web Developer",
+                experience: 3,
+                skills: ["JavaScript", "HTML/CSS", "React", "Node.js"]
+            };
+            
+            // Convert object to JSON string
+            let profileJSON = JSON.stringify(profile);
+            
+            // Prepare output
+            let outputHTML = `<p><strong>Original object:</strong></p>`;
+            outputHTML += `<pre>${JSON.stringify(profile, null, 2)}</pre>`;
+            
+            outputHTML += `<hr>`;
+            
+            outputHTML += `<p><strong>JSON string:</strong></p>`;
+            outputHTML += `<pre>${profileJSON}</pre>`;
+            
+            // Show skills separately
+            outputHTML += `<hr>`;
+            outputHTML += `<p><strong>Skills array from object:</strong></p>`;
+            outputHTML += `<ul>`;
+            profile.skills.forEach((skill, index) => {
+                outputHTML += `<li>Skill ${index + 1}: ${skill}</li>`;
+            });
+            outputHTML += `</ul>`;
+            
+            // Parse back and show skills
+            let parsedProfile = JSON.parse(profileJSON);
+            outputHTML += `<p><strong>Skills from parsed JSON:</strong></p>`;
+            outputHTML += `<ul>`;
+            parsedProfile.skills.forEach((skill, index) => {
+                outputHTML += `<li>Skill ${index + 1}: ${skill}</li>`;
+            });
+            outputHTML += `</ul>`;
+            
+            // Display the result
+            document.getElementById('output').innerHTML = outputHTML;
+            
+            // Log to console
+            console.log("Q10 - Profile object:", profile);
+            console.log("Q10 - Profile JSON:", profileJSON);
+            console.log("Q10 - Skills array:", profile.skills);
+        </script>
+    </div>
+</body>
+</html>

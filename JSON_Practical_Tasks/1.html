@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q1: JSON.parse() Basic Conversion</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .question { background: #f4f4f4; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
+        .result { background: #e8f5e9; padding: 15px; border-radius: 5px; margin-top: 20px; }
+        pre { background: #f8f8f8; padding: 10px; border-radius: 3px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Question 1: JSON.parse() Basic Conversion</h1>
+        
+        <div class="question">
+            <h2>Problem:</h2>
+            <p>You have the following text: <code>let data = '{"name":"John","age":30}';</code></p>
+            <p>Write code to convert it to an object and print the value of "name".</p>
+        </div>
+
+        <div class="result">
+            <h2>Solution:</h2>
+            <div id="output"></div>
+        </div>
+
+        <script>
+            // Given JSON string
+            let data = '{"name":"John","age":30}';
+            
+            // Parse JSON string to object
+            let parsedData = JSON.parse(data);
+            
+            // Display the result
+            document.getElementById('output').innerHTML = `
+                <p><strong>Original JSON string:</strong> ${data}</p>
+                <p><strong>Parsed object:</strong></p>
+                <pre>${JSON.stringify(parsedData, null, 2)}</pre>
+                <p><strong>Name value:</strong> ${parsedData.name}</p>
+            `;
+            
+            // Also log to console
+            console.log("Q1 - Parsed object:", parsedData);
+            console.log("Q1 - Name value:", parsedData.name);
+        </script>
+    </div>
+</body>
+</html>

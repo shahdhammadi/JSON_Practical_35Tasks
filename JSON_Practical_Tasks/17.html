@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q17: User with Tasks Array</title>
+    <style>/* Same styles */</style>
+</head>
+<body>
+    <div class="container">
+        <h1>Q17: User with Tasks Array</h1>
+        <div class="question">
+            <p>Create user object with tasks array, convert to JSON, then parse back.</p>
+        </div>
+        <div class="result">
+            <div id="output"></div>
+        </div>
+        <script>
+            let userWithTasks = {
+                id: 1,
+                name: "Mohammed",
+                email: "mohammed@example.com",
+                tasks: [
+                    { id: 1, title: "Fix bug #123", completed: false },
+                    { id: 2, title: "Update documentation", completed: true },
+                    { id: 3, title: "Prepare presentation", completed: false }
+                ]
+            };
+            
+            let jsonString = JSON.stringify(userWithTasks, null, 2);
+            let parsedBack = JSON.parse(jsonString);
+            
+            document.getElementById('output').innerHTML = `
+                <p><strong>Original object:</strong></p>
+                <pre>${JSON.stringify(userWithTasks, null, 2)}</pre>
+                <p><strong>JSON string:</strong></p>
+                <pre>${jsonString}</pre>
+                <p><strong>Parsed back to object:</strong></p>
+                <pre>${JSON.stringify(parsedBack, null, 2)}</pre>
+                <p><strong>Accessing tasks after parsing:</strong></p>
+                <p>User: ${parsedBack.name}</p>
+                <p>Tasks count: ${parsedBack.tasks.length}</p>
+                <p>Completed tasks: ${parsedBack.tasks.filter(t => t.completed).length}</p>
+            `;
+        </script>
+    </div>
+</body>
+</html>

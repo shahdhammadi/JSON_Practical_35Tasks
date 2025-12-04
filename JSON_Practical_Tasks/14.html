@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q14: Functions in JSON</title>
+    <style>/* Same styles */</style>
+</head>
+<body>
+    <div class="container">
+        <h1>Q14: Functions in JSON</h1>
+        <div class="question">
+            <p>Convert object containing a function to JSON and describe what happens.</p>
+        </div>
+        <div class="result">
+            <div id="output"></div>
+        </div>
+        <script>
+            let obj = {
+                name: "Test", 
+                action: function() { return 5; },
+                value: 10
+            };
+            
+            let jsonResult = JSON.stringify(obj);
+            
+            document.getElementById('output').innerHTML = `
+                <p><strong>Original object with function:</strong></p>
+                <pre>${JSON.stringify(obj, null, 2)}</pre>
+                <p><strong>Function call result:</strong> ${obj.action()}</p>
+                <p><strong>JSON string:</strong></p>
+                <pre>${jsonResult}</pre>
+                <p><strong>Explanation:</strong> Functions are NOT included in JSON.stringify() output. 
+                JSON only supports data types (strings, numbers, objects, arrays, booleans, null).</p>
+            `;
+        </script>
+    </div>
+</body>
+</html>

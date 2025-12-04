@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q8: Display Todo List in DOM</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .question { background: #f4f4f4; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
+        .result { background: #e8f5e9; padding: 15px; border-radius: 5px; margin-top: 20px; }
+        pre { background: #f8f8f8; padding: 10px; border-radius: 3px; overflow-x: auto; }
+        .todo-list { list-style-type: none; padding: 0; }
+        .todo-item { padding: 10px; margin: 5px 0; background: #f9f9f9; border-left: 4px solid #4CAF50; }
+        .todo-item.completed { border-left-color: #2196F3; text-decoration: line-through; opacity: 0.7; }
+        .todo-item.pending { border-left-color: #FF9800; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Question 8: Display Todo List in DOM</h1>
+        
+        <div class="question">
+            <h2>Problem:</h2>
+            <p>Parse JSON containing a todo list and display it in the DOM.</p>
+        </div>
+
+        <div class="result">
+            <h2>Solution:</h2>
+            <div id="output"></div>
+        </div>
+
+        <script>
+            // Sample JSON with todo list
+            let todosJSON = `{
+                "todos": [
+                    {"id": 1, "task": "Buy groceries", "completed": true},
+                    {"id": 2, "task": "Finish report", "completed": false},
+                    {"id": 3, "task": "Call dentist", "completed": false},
+                    {"id": 4, "task": "Pay bills", "completed": true},
+                    {"id": 5, "task": "Exercise", "completed": false}
+                ]
+            }`;
+            
+            // Parse JSON
+            let todosData = JSON.parse(todosJSON);
+            
+            // Prepare output
+            let outputHTML = `<h3>Todo List</h3>`;
+            outputHTML += `<p><strong>Total tasks:</strong> ${todosData.todos.length}</p>`;
+            
+            // Create todo list
+            outputHTML += `<ul class="todo-list">`;
+            
+            todosData.todos.forEach(todo => {
+                let statusClass = todo.completed ? "completed" : "pending";
+                let statusText = todo.completed ? "✓ Completed" : "○ Pending";
+                
+                outputHTML += `
+                    <li class="todo-item ${statusClass}">
+                        <strong>${todo.task}</strong><br>
+                        <small>ID: ${todo.id} | Status: ${statusText}</small>
+                    </li>
+                `;
+            });
+            
+            outputHTML += `</ul>`;
+            
+            // Calculate statistics
+            let completedCount = todosData.todos.filter(todo => todo.completed).length;
+            let pendingCount = todosData.todos.length - completedCount;
+            
+            outputHTML += `<p><strong>Statistics:</strong></p>`;
+            outputHTML += `<p>Completed: ${completedCount} | Pending: ${pendingCount}</p>`;
+            
+            // Display the result
+            document.getElementById('output').innerHTML = outputHTML;
+            
+            // Log to console
+            console.log("Q8 - Todo data:", todosData);
+            console.log("Q8 - Completed tasks:", completedCount);
+            console.log("Q8 - Pending tasks:", pendingCount);
+        </script>
+    </div>
+</body>
+</html>

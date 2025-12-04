@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q15: Space Parameter for Formatting</title>
+    <style>/* Same styles */</style>
+</head>
+<body>
+    <div class="container">
+        <h1>Q15: Space Parameter for Formatting</h1>
+        <div class="question">
+            <p>Use space parameter in JSON.stringify() to format JSON for readability.</p>
+        </div>
+        <div class="result">
+            <div id="output"></div>
+        </div>
+        <script>
+            let data = {
+                name: "Product",
+                details: {
+                    price: 100,
+                    features: ["feature1", "feature2"],
+                    specs: { weight: "1kg", color: "red" }
+                }
+            };
+            
+            let compactJSON = JSON.stringify(data);
+            let prettyJSON = JSON.stringify(data, null, 2);
+            let tabJSON = JSON.stringify(data, null, '\t');
+            let customSpaceJSON = JSON.stringify(data, null, 4);
+            
+            document.getElementById('output').innerHTML = `
+                <h3>Compact JSON (no formatting):</h3>
+                <pre>${compactJSON}</pre>
+                
+                <h3>Pretty JSON (2 spaces):</h3>
+                <pre>${prettyJSON}</pre>
+                
+                <h3>Tab indented:</h3>
+                <pre>${tabJSON}</pre>
+                
+                <h3>Custom spacing (4 spaces):</h3>
+                <pre>${customSpaceJSON}</pre>
+            `;
+        </script>
+    </div>
+</body>
+</html>

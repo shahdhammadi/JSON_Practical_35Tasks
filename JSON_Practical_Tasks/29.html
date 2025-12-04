@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q29: Error Handling with try/catch</title>
+    <style>/* Similar styles */</style>
+</head>
+<body>
+    <div class="container">
+        <h1>Q29: Error Handling with try/catch</h1>
+        <div class="question">
+            <p>Handle invalid JSON from API using try/catch.</p>
+        </div>
+        <div class="result">
+            <button onclick="testValidJSON()">Test Valid JSON</button>
+            <button onclick="testInvalidJSON()">Test Invalid JSON</button>
+            <div id="output"></div>
+        </div>
+        <script>
+            function testValidJSON() {
+                try {
+                    let validJSON = '{"name": "John", "age": 30}';
+                    let parsed = JSON.parse(validJSON);
+                    
+                    document.getElementById('output').innerHTML = `
+                        <p style="color: green;">✓ Valid JSON parsed successfully!</p>
+                        <pre>${JSON.stringify(parsed, null, 2)}</pre>
+                    `;
+                } catch (error) {
+                    document.getElementById('output').innerHTML = `
+                        <p style="color: red;">✗ Error: ${error.message}</p>
+                    `;
+                }
+            }
+            
+            function testInvalidJSON() {
+                try {
+                    let invalidJSON = '{name: "John", age: 30}'; // Missing quotes around keys
+                    let parsed = JSON.parse(invalidJSON);
+                    
+                    document.getElementById('output').innerHTML = `
+                        <p style="color: green;">✓ JSON parsed successfully!</p>
+                        <pre>${JSON.stringify(parsed, null, 2)}</pre>
+                    `;
+                } catch (error) {
+                    document.getElementById('output').innerHTML = `
+                        <p style="color: red;">✗ Error caught: ${error.message}</p>
+                        <p>This is expected - the JSON is invalid (missing quotes around property names)</p>
+                    `;
+                }
+            }
+        </script>
+    </div>
+</body>
+</html>

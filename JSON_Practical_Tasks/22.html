@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q22: Fetch and Display Image</title>
+    <style>/* Similar styles */</style>
+</head>
+<body>
+    <div class="container">
+        <h1>Q22: Fetch and Display Image</h1>
+        <div class="question">
+            <p>Fetch image from API and display it.</p>
+        </div>
+        <div class="result">
+            <button onclick="fetchImage()">Fetch Image</button>
+            <div id="output"></div>
+        </div>
+        <script>
+            async function fetchImage() {
+                try {
+                    // Using Picsum for random images
+                    const imageUrl = 'https://picsum.photos/400/300';
+                    
+                    document.getElementById('output').innerHTML = `
+                        <h3>Random Image</h3>
+                        <img src="${imageUrl}" alt="Random" style="max-width: 100%; border-radius: 5px;">
+                        <p>Image URL: ${imageUrl}</p>
+                    `;
+                } catch (error) {
+                    document.getElementById('output').innerHTML = `<p>Error: ${error.message}</p>`;
+                }
+            }
+        </script>
+    </div>
+</body>
+</html>

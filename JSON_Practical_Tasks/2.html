@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q2: JSON.parse() with Array</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .question { background: #f4f4f4; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
+        .result { background: #e8f5e9; padding: 15px; border-radius: 5px; margin-top: 20px; }
+        pre { background: #f8f8f8; padding: 10px; border-radius: 3px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Question 2: JSON.parse() with Array</h1>
+        
+        <div class="question">
+            <h2>Problem:</h2>
+            <p>You have the text: <code>let studentsJSON = '[{"name":"Ali"}, {"name":"Lina"}]';</code></p>
+            <p>Use JSON.parse() and print student names one by one.</p>
+        </div>
+
+        <div class="result">
+            <h2>Solution:</h2>
+            <div id="output"></div>
+        </div>
+
+        <script>
+            // Given JSON string with array
+            let studentsJSON = '[{"name":"Ali"}, {"name":"Lina"}]';
+            
+            // Parse JSON string to array of objects
+            let students = JSON.parse(studentsJSON);
+            
+            // Prepare output
+            let outputHTML = `<p><strong>Original JSON:</strong> ${studentsJSON}</p>`;
+            outputHTML += `<p><strong>Parsed array:</strong></p>`;
+            outputHTML += `<pre>${JSON.stringify(students, null, 2)}</pre>`;
+            outputHTML += `<p><strong>Student names:</strong></p><ul>`;
+            
+            // Loop through students and print names
+            students.forEach((student, index) => {
+                outputHTML += `<li>Student ${index + 1}: ${student.name}</li>`;
+                console.log(`Q2 - Student ${index + 1}: ${student.name}`);
+            });
+            
+            outputHTML += `</ul>`;
+            
+            // Display the result
+            document.getElementById('output').innerHTML = outputHTML;
+        </script>
+    </div>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q16: JSON Length Calculation</title>
+    <style>/* Same styles */</style>
+</head>
+<body>
+    <div class="container">
+        <h1>Q16: JSON Length Calculation</h1>
+        <div class="question">
+            <p>Convert purchase invoice object to JSON and print its length.</p>
+        </div>
+        <div class="result">
+            <div id="output"></div>
+        </div>
+        <script>
+            let invoice = {
+                id: "INV-2024-001",
+                date: "2024-01-15",
+                customer: "Company ABC",
+                items: [
+                    { name: "Laptop", quantity: 2, price: 1200 },
+                    { name: "Mouse", quantity: 5, price: 25 },
+                    { name: "Keyboard", quantity: 2, price: 75 }
+                ],
+                total: 1200*2 + 25*5 + 75*2
+            };
+            
+            let invoiceJSON = JSON.stringify(invoice);
+            
+            document.getElementById('output').innerHTML = `
+                <p><strong>Invoice object:</strong></p>
+                <pre>${JSON.stringify(invoice, null, 2)}</pre>
+                <p><strong>JSON string:</strong></p>
+                <pre>${invoiceJSON}</pre>
+                <p><strong>Length of JSON string:</strong> ${invoiceJSON.length} characters</p>
+                <p><strong>Size:</strong> ${(invoiceJSON.length * 2 / 1024).toFixed(2)} KB (approx)</p>
+            `;
+        </script>
+    </div>
+</body>
+</html>

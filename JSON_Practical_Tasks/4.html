@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q4: Parse JSON and Modify Value</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .question { background: #f4f4f4; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
+        .result { background: #e8f5e9; padding: 15px; border-radius: 5px; margin-top: 20px; }
+        pre { background: #f8f8f8; padding: 10px; border-radius: 3px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Question 4: Parse JSON and Modify Value</h1>
+        
+        <div class="question">
+            <h2>Problem:</h2>
+            <p>Convert the following text to an object and change only the age value:</p>
+            <p><code>{"name":"Adam","age":22}</code></p>
+        </div>
+
+        <div class="result">
+            <h2>Solution:</h2>
+            <div id="output"></div>
+            <button onclick="modifyAge()">Modify Age to 25</button>
+        </div>
+
+        <script>
+            // Given JSON string
+            let jsonString = '{"name":"Adam","age":22}';
+            
+            // Parse JSON string to object
+            let person = JSON.parse(jsonString);
+            
+            // Display initial state
+            let outputHTML = `<p><strong>Original JSON:</strong> ${jsonString}</p>`;
+            outputHTML += `<p><strong>Initial parsed object:</strong></p>`;
+            outputHTML += `<pre>${JSON.stringify(person, null, 2)}</pre>`;
+            
+            // Function to modify age
+            function modifyAge() {
+                // Modify the age
+                person.age = 25;
+                
+                // Update display
+                document.getElementById('output').innerHTML += `
+                    <p><strong>After modification:</strong></p>
+                    <pre>${JSON.stringify(person, null, 2)}</pre>
+                    <p>Name: ${person.name}, Age: ${person.age}</p>
+                `;
+                
+                console.log("Q4 - Modified object:", person);
+            }
+            
+            // Display the result
+            document.getElementById('output').innerHTML = outputHTML;
+            
+            console.log("Q4 - Initial object:", person);
+        </script>
+    </div>
+</body>
+</html>

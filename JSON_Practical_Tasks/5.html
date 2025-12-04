@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q5: Parse JSON with Boolean and Null</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .question { background: #f4f4f4; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
+        .result { background: #e8f5e9; padding: 15px; border-radius: 5px; margin-top: 20px; }
+        pre { background: #f8f8f8; padding: 10px; border-radius: 3px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Question 5: Parse JSON with Boolean and Null</h1>
+        
+        <div class="question">
+            <h2>Problem:</h2>
+            <p>You have JSON text containing Boolean and null values:</p>
+            <p><code>{"active":true,"data":null}</code></p>
+            <p>Parse it to an object, print the type of each value, and calculate the sum of grades if present.</p>
+        </div>
+
+        <div class="result">
+            <h2>Solution:</h2>
+            <div id="output"></div>
+        </div>
+
+        <script>
+            // Given JSON strings
+            let jsonWithBoolean = '{"active":true,"data":null}';
+            let jsonWithGrades = '{"grades": [50, 60, 70]}';
+            
+            // Parse both JSON strings
+            let obj1 = JSON.parse(jsonWithBoolean);
+            let obj2 = JSON.parse(jsonWithGrades);
+            
+            // Prepare output
+            let outputHTML = `<h3>Object with Boolean and Null:</h3>`;
+            outputHTML += `<p><strong>Original JSON:</strong> ${jsonWithBoolean}</p>`;
+            outputHTML += `<p><strong>Parsed object:</strong></p>`;
+            outputHTML += `<pre>${JSON.stringify(obj1, null, 2)}</pre>`;
+            
+            // Print types
+            outputHTML += `<p><strong>Type checking:</strong></p>`;
+            outputHTML += `<p>Type of 'active': ${typeof obj1.active} (value: ${obj1.active})</p>`;
+            outputHTML += `<p>Type of 'data': ${typeof obj1.data} (value: ${obj1.data})</p>`;
+            
+            outputHTML += `<hr><h3>Object with Grades Array:</h3>`;
+            outputHTML += `<p><strong>Original JSON:</strong> ${jsonWithGrades}</p>`;
+            outputHTML += `<p><strong>Parsed object:</strong></p>`;
+            outputHTML += `<pre>${JSON.stringify(obj2, null, 2)}</pre>`;
+            
+            // Calculate sum of grades
+            if (obj2.grades && Array.isArray(obj2.grades)) {
+                let sum = obj2.grades.reduce((total, grade) => total + grade, 0);
+                outputHTML += `<p><strong>Sum of grades:</strong> ${sum}</p>`;
+                console.log("Q5 - Sum of grades:", sum);
+            }
+            
+            // Display the result
+            document.getElementById('output').innerHTML = outputHTML;
+            
+            // Log to console
+            console.log("Q5 - Object with boolean/null:", obj1);
+            console.log("Q5 - Object with grades:", obj2);
+            console.log("Q5 - Type of active:", typeof obj1.active);
+            console.log("Q5 - Type of data:", typeof obj1.data);
+        </script>
+    </div>
+</body>
+</html>

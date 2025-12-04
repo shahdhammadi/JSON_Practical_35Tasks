@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q28: Products Table from JSON</title>
+    <style>
+        table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #4CAF50; color: white; }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Q28: Products Table from JSON</h1>
+        <div class="question">
+            <p>Fetch products and display in HTML table.</p>
+        </div>
+        <div class="result">
+            <button onclick="loadProducts()">Load Products</button>
+            <div id="output"></div>
+        </div>
+        <script>
+            async function loadProducts() {
+                try {
+                    // Simulating product data (in real app, fetch from API)
+                    const products = [
+                        { id: 1, name: "Laptop", category: "Electronics", price: 999.99, stock: 15 },
+                        { id: 2, name: "Mouse", category: "Electronics", price: 25.50, stock: 100 },
+                        { id: 3, name: "Keyboard", category: "Electronics", price: 75.00, stock: 50 },
+                        { id: 4, name: "Monitor", category: "Electronics", price: 299.99, stock: 25 },
+                        { id: 5, name: "Desk", category: "Furniture", price: 199.99, stock: 10 }
+                    ];
+                    
+                    let output = `<h3>Products (${products.length})</h3>`;
+                    output += `<table>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                        </tr>`;
+                    
+                    products.forEach(product => {
+                        output += `
+                            <tr>
+                                <td>${product.id}</td>
+                                <td>${product.name}</td>
+                                <td>${product.category}</td>
+                                <td>$${product.price.toFixed(2)}</td>
+                                <td>${product.stock}</td>
+                            </tr>
+                        `;
+                    });
+                    
+                    output += `</table>`;
+                    
+                    document.getElementById('output').innerHTML = output;
+                } catch (error) {
+                    document.getElementById('output').innerHTML = `<p>Error: ${error.message}</p>`;
+                }
+            }
+        </script>
+    </div>
+</body>
+</html>
